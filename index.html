@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sentinel SQL Shield — Business Model Canvas</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════
+   RESET & ROOT
+══════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#04060a;
+  --ink2:#080e16;
+  --ink3:#0d1522;
+  --g:#00ff88;
+  --g2:#00cc6a;
+  --g3:rgba(0,255,136,.07);
+  --b:#1a9fff;
+  --gold:#f5c842;
+  --red:#ff2d55;
+  --purple:#c084fc;
+  --orange:#ff6b35;
+  --teal:#2dd4bf;
+  --text:#dfedf5;
+  --muted:#3d5a6a;
+  --border:rgba(0,255,136,.06);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Tajawal',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--g2);border-radius:2px}
+
+/* ══ BG GRID ══ */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,255,136,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,136,.018) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+
+/* ══ NOISE ══ */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+
+/* ══════════════════════════════════════════════
+   COVER / HERO
+══════════════════════════════════════════════ */
+.cover{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;z-index:2;
+  padding:60px 24px 40px;
+  text-align:center;
+  overflow:hidden;
+}
+.cover-glow{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+.cover-glow.g1{
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(0,255,136,.1) 0%,transparent 70%);
+  top:-200px;right:-200px;
+}
+.cover-glow.g2{
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(26,159,255,.07) 0%,transparent 70%);
+  bottom:-100px;left:-100px;
+}
+
+.cover-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 18px;border-radius:20px;
+  background:rgba(0,255,136,.06);
+  border:1px solid rgba(0,255,136,.18);
+  font-size:10px;font-weight:700;color:var(--g);
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:28px;
+  animation:fadeUp .8s ease both;
+}
+.badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--g);
+  box-shadow:0 0 8px var(--g);
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.cover-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(38px,7vw,88px);
+  font-weight:800;
+  line-height:1.0;
+  margin-bottom:12px;
+  animation:fadeUp .8s .1s ease both;
+}
+.cover-title .t1{
+  display:block;color:var(--text);
+}
+.cover-title .t2{
+  display:block;
+  background:linear-gradient(90deg,var(--g) 0%,var(--b) 60%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.cover-sub{
+  font-size:clamp(13px,2vw,17px);color:var(--muted);
+  max-width:600px;margin:16px auto 36px;
+  animation:fadeUp .8s .2s ease both;
+}
+
+.cover-meta{
+  display:flex;gap:24px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .8s .3s ease both;
+}
+.meta-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;
+  background:var(--ink2);
+  border:1px solid var(--border);
+  border-radius:40px;
+  font-size:12px;color:var(--text);
+}
+.meta-pill span{font-weight:700;color:var(--g)}
+
+.scroll-hint{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace;
+  letter-spacing:.1em;text-transform:uppercase;
+  animation:fadeUp .8s .5s ease both;
+}
+.scroll-arrow{animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ══════════════════════════════════════════════
+   SECTION WRAPPER
+══════════════════════════════════════════════ */
+.section{
+  position:relative;z-index:2;
+  padding:80px 5%;
+}
+.section-inner{max-width:1300px;margin:0 auto}
+
+.sec-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:700;
+  color:var(--g);letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-eyebrow::before{content:'//';opacity:.5}
+.sec-h{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(26px,4vw,44px);
+  font-weight:800;color:var(--text);
+  margin-bottom:40px;line-height:1.15;
+}
+.sec-h span{color:var(--g)}
+
+/* ══════════════════════════════════════════════
+   BMC GRID — MAIN
+══════════════════════════════════════════════ */
+#bmc{background:var(--ink2)}
+
+.bmc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows:auto auto auto;
+  gap:10px;
+}
+
+/* Row 1: KP | KA | VP | CR | CS */
+.bmc-kp{grid-column:1;grid-row:1/3}
+.bmc-ka{grid-column:2;grid-row:1}
+.bmc-vp{grid-column:3;grid-row:1/3}
+.bmc-cr{grid-column:4;grid-row:1}
+.bmc-cs{grid-column:5;grid-row:1/3}
+/* Row 2: KR | CH */
+.bmc-kr{grid-column:2;grid-row:2}
+.bmc-ch{grid-column:4;grid-row:2}
+/* Row 3: Cost | Revenue */
+.bmc-cost{grid-column:1/3;grid-row:3;border-bottom:3px solid rgba(255,45,85,.25)}
+.bmc-rev{ grid-column:3/6;grid-row:3;border-bottom:3px solid rgba(0,255,136,.25)}
+
+/* ── Block Base ── */
+.bmc-block{
+  background:var(--ink3);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px 20px;
+  position:relative;
+  overflow:hidden;
+  transition:all .3s;
+}
+.bmc-block:hover{
+  border-color:rgba(0,255,136,.2);
+  transform:translateY(-3px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4);
+}
+.bmc-block::before{
+  content:'';
+  position:absolute;top:0;right:0;left:0;height:3px;
+  border-radius:16px 16px 0 0;
+}
+
+.bmc-vp{
+  background:linear-gradient(135deg,rgba(0,255,136,.07),rgba(26,159,255,.05));
+  border-color:rgba(0,255,136,.18);
+}
+.bmc-vp::before{background:linear-gradient(90deg,var(--g),var(--b))}
+
+.bmc-kp::before{background:var(--purple)}
+.bmc-ka::before{background:var(--b)}
+.bmc-kr::before{background:var(--teal)}
+.bmc-cr::before{background:var(--orange)}
+.bmc-ch::before{background:var(--gold)}
+.bmc-cs::before{background:var(--red)}
+.bmc-cost::before{background:var(--red)}
+.bmc-rev::before{background:var(--g)}
+
+/* Block Header */
+.bmc-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.bmc-title{
+  font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:800;
+  color:var(--text);margin-bottom:14px;
+}
+
+/* List inside block */
+.bmc-list{
+  list-style:none;
+  display:flex;flex-direction:column;gap:7px;
+}
+.bmc-list li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:12px;color:#8aabb8;line-height:1.5;
+}
+.bmc-list li::before{
+  content:'◆';
+  font-size:7px;
+  flex-shrink:0;
+  margin-top:4px;
+}
+.bmc-list li strong{color:var(--text);font-weight:600}
+
+/* VP special */
+.vp-main{
+  font-size:16px;font-weight:700;color:var(--g);
+  font-family:'Syne',sans-serif;
+  margin-bottom:10px;line-height:1.3;
+}
+.vp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.vp-tag{
+  padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Revenue / Cost rows */
+.fin-row{
+  display:flex;align-items:flex-start;gap:24px;
+  flex-wrap:wrap;
+}
+.fin-item{flex:1;min-width:160px}
+.fin-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:22px;font-weight:700;
+  display:block;margin-bottom:4px;
+}
+
+/* ══════════════════════════════════════════════
+   PIPELINE SECTION
+══════════════════════════════════════════════ */
+#pipeline{background:var(--ink)}
+
+.pipe-flow{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:0;
+  position:relative;
+}
+.pipe-flow::before{
+  content:'';position:absolute;
+  top:40px;right:10%;left:10%;
+  height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--g),var(--b),var(--gold),var(--orange));
+  opacity:.3;z-index:0;
+}
+.pipe-step{
+  text-align:center;padding:24px 16px;
+  position:relative;z-index:1;
+  transition:transform .3s;
+}
+.pipe-step:hover{transform:translateY(-6px)}
+.pipe-num{
+  width:64px;height:64px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;font-weight:700;
+  border:2px solid;
+  position:relative;
+}
+.pipe-num::after{
+  content:'';position:absolute;inset:-6px;
+  border-radius:50%;border:1px solid;
+  opacity:.2;
+}
+.pipe-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:6px}
+.pipe-desc{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ══════════════════════════════════════════════
+   MARKET SECTION
+══════════════════════════════════════════════ */
+#market{background:var(--ink2)}
+
+.market-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;
+}
+.market-card{
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:14px;padding:22px 18px;
+  transition:all .3s;
+}
+.market-card:hover{
+  border-color:rgba(0,255,136,.2);
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+}
+.mc-icon{font-size:28px;margin-bottom:12px;display:block}
+.mc-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:28px;font-weight:700;
+  display:block;margin-bottom:4px;
+}
+.mc-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.mc-desc{font-size:12px;color:#6a8a98;margin-top:10px;line-height:1.6}
+
+/* ══════════════════════════════════════════════
+   COMPETITIVE ADVANTAGE
+══════════════════════════════════════════════ */
+#advantage{background:var(--ink)}
+
+.adv-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.adv-card{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:16px;padding:24px 20px;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.adv-card:hover{
+  border-color:rgba(0,255,136,.2);
+  transform:translateY(-4px);
+}
+.adv-card::after{
+  content:'';position:absolute;
+  bottom:-40px;left:-40px;width:100px;height:100px;
+  border-radius:50%;
+  opacity:.04;
+}
+.adv-icon{font-size:30px;margin-bottom:14px;display:block}
+.adv-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:8px}
+.adv-text{font-size:12px;color:#6a8a98;line-height:1.7}
+
+/* ══════════════════════════════════════════════
+   ROADMAP STRIP
+══════════════════════════════════════════════ */
+#roadmap{background:var(--ink2)}
+
+.road-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  position:relative;
+}
+.road-strip::before{
+  content:'';position:absolute;
+  top:22px;right:8%;left:8%;height:2px;
+  background:linear-gradient(90deg,var(--g),var(--b),var(--purple),var(--orange),var(--gold));
+  opacity:.25;
+}
+.road-item{
+  text-align:center;padding:20px 12px;
+  position:relative;z-index:1;
+}
+.road-dot{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 12px;font-size:16px;border:2px solid;
+}
+.road-date{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;margin-bottom:5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.road-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px}
+.road-sub{font-size:10px;color:var(--muted)}
+
+/* ══════════════════════════════════════════════
+   TEAM STRIP
+══════════════════════════════════════════════ */
+#team{background:var(--ink)}
+
+.team-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  max-width:700px;margin:0 auto;
+}
+.team-card{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:16px;padding:28px 24px;
+  display:flex;align-items:center;gap:18px;
+  transition:all .3s;
+}
+.team-card:hover{border-color:rgba(0,255,136,.2);transform:translateY(-3px)}
+.team-ava{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,255,136,.15),rgba(26,159,255,.15));
+  border:2px solid rgba(0,255,136,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.team-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:4px}
+.team-role{font-size:10px;color:var(--g);font-family:'JetBrains Mono',monospace;margin-bottom:6px;letter-spacing:.08em}
+.team-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+footer{
+  position:relative;z-index:2;
+  background:var(--ink2);
+  border-top:1px solid var(--border);
+  padding:32px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-brand{
+  font-family:'Syne',sans-serif;
+  font-size:18px;font-weight:800;
+}
+.footer-brand span{color:var(--g)}
+.footer-copy{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.footer-badge{
+  padding:6px 14px;border-radius:20px;
+  background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.15);
+  font-size:10px;color:var(--g);font-weight:700;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* ══════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════ */
+.chip{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;
+}
+.reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s,transform .7s;
+}
+.reveal.visible{opacity:1;transform:none}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  .bmc-grid{grid-template-columns:1fr 1fr;}
+  .bmc-kp{grid-column:1;grid-row:auto}
+  .bmc-ka{grid-column:2;grid-row:auto}
+  .bmc-vp{grid-column:1/3;grid-row:auto}
+  .bmc-cr{grid-column:1;grid-row:auto}
+  .bmc-cs{grid-column:2;grid-row:auto}
+  .bmc-kr{grid-column:1;grid-row:auto}
+  .bmc-ch{grid-column:2;grid-row:auto}
+  .bmc-cost{grid-column:1;grid-row:auto}
+  .bmc-rev{grid-column:2;grid-row:auto}
+  .pipe-flow,.road-strip{grid-template-columns:1fr 1fr}
+  .market-grid,.adv-grid{grid-template-columns:1fr 1fr}
+  .team-row{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .market-grid,.adv-grid,.bmc-grid,
+  .pipe-flow,.road-strip,.team-row{grid-template-columns:1fr}
+  .bmc-cost,.bmc-rev{grid-column:1}
+  footer{flex-direction:column;text-align:center}
+}
+
+/* Print */
+@media print{
+  body{background:#fff;color:#000}
+  body::before,body::after{display:none}
+  .cover-glow{display:none}
+  .scroll-hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-glow g1"></div>
+  <div class="cover-glow g2"></div>
+
+  <div class="cover-badge">
+    <span class="badge-dot"></span>
+    Business Model Canvas — 2026
+  </div>
+
+  <h1 class="cover-title">
+    <span class="t1">🛡️ Sentinel</span>
+    <span class="t2">SQL Shield</span>
+  </h1>
+
+  <p class="cover-sub">
+    نظام وطني جزائري للكشف عن هجمات SQL Injection
+    باستخدام التعلم المعزز العميق والنماذج اللغوية الكبيرة
+    <strong style="color:var(--g)">DRL-PPO + LLM</strong>
+  </p>
+
+  <div class="cover-meta">
+    <div class="meta-pill"><span>👩‍💻</span> خديمو الضاوية</div>
+    <div class="meta-pill"><span>👨‍🏫</span> إشراف د. عبد السلام مسيعيد</div>
+    <div class="meta-pill"><span>📍</span> ورقلة — 2026</div>
+    <div class="meta-pill"><span>🎯</span> مشروع تخرج + ترشّح للوسم</div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>تمرير للأسفل</span>
+    <div class="scroll-arrow">↓</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BMC MAIN
+══════════════════════════════════════════ -->
+<div class="section" id="bmc">
+  <div class="section-inner">
+    <div class="sec-eyebrow">Business Model Canvas</div>
+    <h2 class="sec-h">نموذج العمل التجاري <span>التسعة مكونات</span></h2>
+
+    <div class="bmc-grid">
+
+      <!-- KP: الشركاء الرئيسيون -->
+      <div class="bmc-block bmc-kp reveal">
+        <div class="bmc-label" style="color:var(--purple)">KP — الشركاء الرئيسيون</div>
+        <div class="bmc-title">الشركاء الاستراتيجيون</div>
+        <ul class="bmc-list">
+          <li><strong>الجامعة</strong> — بحث وتطوير أكاديمي</li>
+          <li><strong>Google (Gemini)</strong> — مزوّد LLM</li>
+          <li><strong>VMware</strong> — بنية HCI تحتية</li>
+          <li><strong>CERIST / ANSSI</strong> — جهات الاعتماد الوطني</li>
+        </ul>
+      </div>
+
+      <!-- KA: الأنشطة الرئيسية -->
+      <div class="bmc-block bmc-ka reveal">
+        <div class="bmc-label" style="color:var(--b)">KA — الأنشطة الرئيسية</div>
+        <div class="bmc-title">ما نفعله يومياً</div>
+        <ul class="bmc-list">
+          <li><strong>تدريب نموذج DRL-PPO</strong> على أنماط الهجمات</li>
+          <li><strong>دمج Gemini LLM</strong> للتحليل العميق</li>
+          <li><strong>تطوير API</strong> وربطه بقواعد البيانات</li>
+          <li><strong>مراقبة 24/7</strong> عبر Dashboard</li>
+          <li><strong>تحديث النماذج</strong> بهجمات جديدة</li>
+        </ul>
+      </div>
+
+      <!-- VP: عرض القيمة ← وسط محوري -->
+      <div class="bmc-block bmc-vp reveal">
+        <div class="bmc-label" style="color:var(--g)">VP — عرض القيمة الفريد</div>
+        <div class="bmc-title">لماذا Sentinel؟</div>
+        <div class="vp-main">
+          حماية قواعد البيانات الجزائرية<br/>
+          بذكاء اصطناعي محلي — دقة 96.8%<br/>
+          في أقل من 10 ميلي ثانية
+        </div>
+        <ul class="bmc-list">
+          <li><strong>DRL-PPO</strong> — كشف فوري لا يحتاج اتصال سحابي</li>
+          <li><strong>LLM Gemini</strong> — تحليل وشرح بالعربية</li>
+          <li><strong>داخل قاعدة البيانات</strong> مباشرةً — لا طبقة وسيطة</li>
+          <li><strong>متوافق</strong> مع القانون 09-04 الجزائري</li>
+          <li><strong>أرخص</strong> 15× من Imperva ($15K/سنة)</li>
+        </ul>
+        <div class="vp-tags">
+          <span class="chip" style="background:rgba(0,255,136,.08);color:var(--g);border:1px solid rgba(0,255,136,.2)">DRL-PPO</span>
+          <span class="chip" style="background:rgba(26,159,255,.08);color:var(--b);border:1px solid rgba(26,159,255,.2)">Gemini LLM</span>
+          <span class="chip" style="background:rgba(192,132,252,.08);color:var(--purple);border:1px solid rgba(192,132,252,.2)">AES-256</span>
+          <span class="chip" style="background:rgba(245,200,66,.08);color:var(--gold);border:1px solid rgba(245,200,66,.2)">عربي 100%</span>
+          <span class="chip" style="background:rgba(199, 196, 203, 0.08);color:var(--gold);border:1px solid rgba(104, 16, 198, 0.2)">اعتماد اللغات الأجنبية</span>
+          <span class="chip" style="background:rgba(45,212,191,.08);color:var(--teal);border:1px solid rgba(45,212,191,.2)">On-Premise</span>
+        </div>
+      </div>
+
+      <!-- CR: علاقات العملاء -->
+      <div class="bmc-block bmc-cr reveal">
+        <div class="bmc-label" style="color:var(--orange)">CR — علاقات العملاء</div>
+        <div class="bmc-title">كيف نخدم عملاءنا</div>
+        <ul class="bmc-list">
+          <li><strong>دعم تقني</strong> مباشر 24/7</li>
+          <li><strong>تقارير أمنية</strong> أسبوعية تلقائية</li>
+          <li><strong>تدريب الفريق</strong> التقني</li>
+          <li><strong>تحديثات</strong> مستمرة للنموذج</li>
+        </ul>
+      </div>
+
+      <!-- CS: شرائح العملاء -->
+      <div class="bmc-block bmc-cs reveal">
+        <div class="bmc-label" style="color:var(--red)">CS — شرائح العملاء</div>
+        <div class="bmc-title">من هم عملاؤنا؟</div>
+        <ul class="bmc-list">
+          <li><strong>🏥 274</strong> مستشفى عمومي</li>
+          <li><strong>🏦 20</strong> بنك جزائري</li>
+          <li><strong>🏛️ 58</strong> ولاية</li>
+          <li><strong>🎓 108</strong> جامعة</li>
+          <li><strong>📊 ~6K</strong> مؤسسة إجمالاً</li>
+        </ul>
+      </div>
+
+      <!-- KR: الموارد الرئيسية -->
+      <div class="bmc-block bmc-kr reveal">
+        <div class="bmc-label" style="color:var(--teal)">KR — الموارد الرئيسية</div>
+        <div class="bmc-title">ما نمتلكه</div>
+        <ul class="bmc-list">
+          <li><strong>نموذج DRL-PPO</strong> مدرَّب (50K نمط)</li>
+          <li><strong>كود المصدر</strong> الكامل (Python/SQL/Dart)</li>
+          <li><strong>Gemini API</strong> مفعَّل</li>
+          <li><strong>فريق بحثي</strong> أكاديمي</li>
+          <li><strong>بنية VMware HCI</strong></li>
+        </ul>
+      </div>
+
+      <!-- CH: القنوات -->
+      <div class="bmc-block bmc-ch reveal">
+        <div class="bmc-label" style="color:var(--gold)">CH — القنوات</div>
+        <div class="bmc-title">كيف نصل للعميل</div>
+        <ul class="bmc-list">
+          <li><strong>عروض مباشرة</strong> للوزارات</li>
+          <li><strong>مؤتمرات</strong> أمن المعلومات</li>
+          <li><strong>الجامعة</strong> كقناة أكاديمية</li>
+          <li><strong>موقع Sentinel</strong> الإلكتروني</li>
+        </ul>
+      </div>
+
+      <!-- COST -->
+      <div class="bmc-block bmc-cost reveal">
+        <div class="bmc-label" style="color:var(--red)">C$ — هيكل التكاليف</div>
+        <div class="bmc-title">أين ننفق؟</div>
+        <div class="fin-row">
+          <div class="fin-item">
+            <span class="fin-num" style="color:var(--red)">70%</span>
+            <div style="font-size:11px;color:var(--muted)">تطوير وبحث — رواتب فريق</div>
+          </div>
+          <div class="fin-item">
+            <span class="fin-num" style="color:var(--orange)">20%</span>
+            <div style="font-size:11px;color:var(--muted)">بنية تحتية — سيرفر + API</div>
+          </div>
+          <div class="fin-item">
+            <span class="fin-num" style="color:var(--gold)">10%</span>
+            <div style="font-size:11px;color:var(--muted)">تسويق + اعتمادات ISO</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVENUE -->
+      <div class="bmc-block bmc-rev reveal">
+        <div class="bmc-label" style="color:var(--g)">R$ — تدفقات الإيرادات</div>
+        <div class="bmc-title">كيف نكسب؟</div>
+        <div class="fin-row">
+          <div class="fin-item">
+            <span class="fin-num" style="color:var(--g)">SaaS</span>
+            <div style="font-size:11px;color:var(--muted)">اشتراك شهري 2027+</div>
+          </div>
+          <div class="fin-item">
+            <span class="fin-num" style="color:var(--b)">عقود</span>
+            <div style="font-size:11px;color:var(--muted)">عقود حكومية سنوية</div>
+          </div>
+          <div class="fin-item">
+            <span class="fin-num" style="color:var(--teal)">دعم</span>
+            <div style="font-size:11px;color:var(--muted)">صيانة + تحديثات</div>
+          </div>
+          <div class="fin-item">
+            <span class="fin-num" style="color:var(--purple)">تدريب</span>
+            <div style="font-size:11px;color:var(--muted)">برامج تدريبية للكوادر</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /bmc-grid -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PIPELINE
+══════════════════════════════════════════ -->
+<div class="section" id="pipeline">
+  <div class="section-inner">
+    <div class="sec-eyebrow">التقنية</div>
+    <h2 class="sec-h">Pipeline <span>DRL + LLM</span></h2>
+
+    <div class="pipe-flow">
+      <div class="pipe-step reveal">
+        <div class="pipe-num" style="background:rgba(192,132,252,.1);color:var(--purple);border-color:var(--purple)">
+          01
+          <style>.pipe-step:nth-child(1) .pipe-num::after{border-color:var(--purple)}</style>
+        </div>
+        <div class="pipe-title" style="color:var(--purple)">المدخل</div>
+        <div class="pipe-desc">نص مشبوه من نموذج HTML أو API</div>
+      </div>
+      <div class="pipe-step reveal">
+        <div class="pipe-num" style="background:rgba(0,255,136,.1);color:var(--g);border-color:var(--g)">02</div>
+        <div class="pipe-title" style="color:var(--g)">DRL-PPO</div>
+        <div class="pipe-desc">كشف فوري أقل من 10ms — 15 ميزة — دقة 96.8%</div>
+      </div>
+      <div class="pipe-step reveal">
+        <div class="pipe-num" style="background:rgba(26,159,255,.1);color:var(--b);border-color:var(--b)">03</div>
+        <div class="pipe-title" style="color:var(--b)">Gemini LLM</div>
+        <div class="pipe-desc">تحليل عميق 200ms — شرح عربي — توصية علاج</div>
+      </div>
+      <div class="pipe-step reveal">
+        <div class="pipe-num" style="background:rgba(245,200,66,.1);color:var(--gold);border-color:var(--gold)">04</div>
+        <div class="pipe-title" style="color:var(--gold)">MySQL + حجب</div>
+        <div class="pipe-desc">حفظ التحليل — حظر المستخدم — نسخ احتياطي طارئ</div>
+      </div>
+      <div class="pipe-step reveal">
+        <div class="pipe-num" style="background:rgba(255,107,53,.1);color:var(--orange);border-color:var(--orange)">05</div>
+        <div class="pipe-title" style="color:var(--orange)">Telegram</div>
+        <div class="pipe-desc">إشعار فوري على هاتف مسؤول الأمن خلال ثوانٍ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MARKET
+══════════════════════════════════════════ -->
+<div class="section" id="market">
+  <div class="section-inner">
+    <div class="sec-eyebrow">السوق المستهدف</div>
+    <h2 class="sec-h">حجم <span>السوق الجزائري</span></h2>
+    <div class="market-card reveal">
+        <span class="mc-icon">🏛️</span>
+        <span class="mc-num" style="color:var(--gold)">1,742+</span>
+        <span class="mc-label">جهة حكومية</span>
+        <div class="mc-desc">وزارات، ولايات، بلديات رقمية</div>
+      </div>
+
+    <div class="market-grid">
+      <div class="market-card reveal">
+        <span class="mc-icon">🏥</span>
+        <span class="mc-num" style="color:var(--red)">3,800+</span>
+        <span class="mc-label">منشأة صحية</span>
+        <div class="mc-desc">مستشفيات، عيادات، مراكز تحاليل</div>
+      </div>
+      <div class="market-card reveal">
+        <span class="mc-icon">🏦</span>
+        <span class="mc-num" style="color:var(--b)">35+</span>
+        <span class="mc-label">مؤسسة مالية</span>
+        <div class="mc-desc">بنوك عمومية وخاصة، شركات تأمين</div>
+      </div>
+      
+      <div class="market-card reveal">
+        <span class="mc-icon">💼</span>
+        <span class="mc-num" style="color:var(--g)">~6K</span>
+        <span class="mc-label">إجمالي السوق</span>
+        <div class="mc-desc">1% فقط = 60 عميل — مشروع تجاري حقيقي</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ADVANTAGES
+══════════════════════════════════════════ -->
+<div class="section" id="advantage">
+  <div class="section-inner">
+    <div class="sec-eyebrow">الميزة التنافسية</div>
+    <h2 class="sec-h">لماذا <span>Sentinel يفوز</span>؟</h2>
+
+    <div class="adv-grid">
+      <div class="adv-card reveal" style="border-top:3px solid var(--g)">
+        <style>.adv-card:nth-child(1)::after{background:var(--g)}</style>
+        <span class="adv-icon">🇩🇿</span>
+        <div class="adv-title" style="color:var(--g)">مبني للجزائر</div>
+        <div class="adv-text">الوحيد المتوافق مع القانون 09-04 — واجهة عربية كاملة — يفهم البيئة المؤسسية الجزائرية</div>
+      </div>
+      <div class="adv-card reveal" style="border-top:3px solid var(--b)">
+        <span class="adv-icon">🧠</span>
+        <div class="adv-title" style="color:var(--b)">ذكاء اصطناعي مزدوج</div>
+        <div class="adv-text">DRL-PPO للسرعة + LLM للعمق — لا أحد في السوق يجمع النموذجين معاً لحماية SQL</div>
+      </div>
+      <div class="adv-card reveal" style="border-top:3px solid var(--purple)">
+        <span class="adv-icon">🔒</span>
+        <div class="adv-title" style="color:var(--purple)">داخل قاعدة البيانات</div>
+        <div class="adv-text">يعمل على مستوى MySQL مباشرةً — Stored Procedures + Triggers — لا طبقة وسيطة تُشبت</div>
+      </div>
+      <div class="adv-card reveal" style="border-top:3px solid var(--gold)">
+        <span class="adv-icon">💰</span>
+        <div class="adv-title" style="color:var(--gold)">تكلفة منافسة جداً</div>
+        <div class="adv-text">أداء يضاهي Imperva ($15K/سنة) بسعر مقبول للمؤسسات الجزائرية</div>
+      </div>
+      <div class="adv-card reveal" style="border-top:3px solid var(--teal)">
+        <span class="adv-icon">🏠</span>
+        <div class="adv-title" style="color:var(--teal)">بيانات تبقى محلياً</div>
+        <div class="adv-text">على عكس Cloudflare — بيانات العملاء لا تغادر الشبكة الداخلية — سيادة رقمية كاملة</div>
+      </div>
+      <div class="adv-card reveal" style="border-top:3px solid var(--orange)">
+        <span class="adv-icon">📱</span>
+        <div class="adv-title" style="color:var(--orange)">منظومة متكاملة</div>
+        <div class="adv-text">Python API + MySQL + Flutter App + Dashboard + Docker + VMware HCI — كل شيء جاهز</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ROADMAP
+══════════════════════════════════════════ -->
+<div class="section" id="roadmap">
+  <div class="section-inner">
+    <div class="sec-eyebrow">خارطة الطريق</div>
+    <h2 class="sec-h">من البحث <span>إلى المنتج الوطني</span></h2>
+
+    <div class="road-strip">
+      <div class="road-item reveal">
+        <div class="road-dot" style="background:rgba(0,255,136,.1);color:var(--g);border-color:var(--g)">✅</div>
+        <div class="road-date" style="color:var(--g)">2025 03-24</div>
+        <div class="road-title">البحث والتطوير</div>
+        <div class="road-sub">DRL+LLM — MySQL — Flutter</div>
+      </div>
+      <div class="road-item reveal">
+        <div class="road-dot" style="background:rgba(26,159,255,.1);color:var(--b);border-color:var(--b)">🔄</div>
+        <div class="road-date" style="color:var(--b)">2026 01-12</div>
+        <div class="road-title">نشر تجريبي</div>
+        <div class="road-sub">بيئة اختبار حقيقية</div>
+      </div>
+      <div class="road-item reveal">
+        <div class="road-dot" style="background:rgba(245,200,66,.1);color:var(--gold);border-color:var(--gold)">📋</div>
+        <div class="road-date" style="color:var(--gold)">2026 06-13</div>
+        <div class="road-title">حيازة على وسم لابل </div>
+        <div class="road-sub">تقدير أكاديمي وطني</div>
+      </div>
+      <div class="road-item reveal">
+        <div class="road-dot" style="background:rgba(245,200,66,.1);color:var(--gold);border-color:var(--gold)">📋</div>
+        <div class="road-date" style="color:var(--gold)">2026 07-30"</div>
+        <div class="road-title"> عقد شراكة</div>
+        <div class="road-sub">مع جهة حكومية جزائرية</div>
+      </div>
+      <div class="road-item reveal">
+        <div class="road-dot" style="background:rgba(192,132,252,.1);color:var(--purple);border-color:var(--purple)">🎯</div>
+        <div class="road-date" style="color:var(--purple)">2026 11-12</div>
+        <div class="road-title">توسع وطني</div>
+        <div class="road-sub">100 مؤسسة جزائرية</div>
+      </div>
+      <div class="road-item reveal">
+        <div class="road-dot" style="background:rgba(255,107,53,.1);color:var(--orange);border-color:var(--orange)">🚀</div>
+        <div class="road-date" style="color:var(--orange)">2027</div>
+        <div class="road-title">منتج وطني</div>
+        <div class="road-sub">SaaS + سوق أفريقي</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TEAM
+══════════════════════════════════════════ -->
+<div class="section" id="team">
+  <div class="section-inner">
+    <div class="sec-eyebrow">الفريق</div>
+    <h2 class="sec-h" style="text-align:center">من <span>نحن؟</span></h2>
+
+    <div class="team-row">
+      <div class="team-card reveal">
+        <div class="team-ava">👩‍💻</div>
+        <div>
+          <div class="team-name">خديمو الضاوية</div>
+          <div class="team-role">LEAD DEVELOPER & RESEARCHER</div>
+          <div class="team-desc">مطوّرة نظام Sentinel — متخصصة في أمن قواعد البيانات والذكاء الاصطناعي التطبيقي</div>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-ava">👨‍🏫</div>
+        <div>
+          <div class="team-name">د. عبد السلام مسيعيد</div>
+          <div class="team-role">ACADEMIC SUPERVISOR</div>
+          <div class="team-desc">المشرف الأكاديمي — متخصص في أمن المعلومات وأنظمة الكشف عن التهديدات الرقمية</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">Sentinel <span>SQL Shield</span></div>
+  <div class="footer-copy">© 2026 — خديمو الضاوية | إشراف د. عبد السلام مسيعيد</div>
+  <div class="footer-badge">🏆 ترشّح لنيل الوسم</div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script>
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Count-up for market numbers
+const counters = document.querySelectorAll('.mc-num');
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const raw = el.textContent;
+    const num = parseFloat(raw.replace(/[^0-9.]/g,''));
+    if (isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g,'');
+    let start = 0, t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      const p = Math.min((ts - t0) / 1800, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = (num < 100 ? (start + (num - start) * ease).toFixed(1) : Math.floor(start + (num - start) * ease)) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    countObs.unobserve(el);
+  });
+}, { threshold: .5 });
+counters.forEach(c => countObs.observe(c));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
